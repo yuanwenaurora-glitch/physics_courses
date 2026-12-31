@@ -1,50 +1,35 @@
 # Physics Foundation
 
-A study website for foundation physics, with printable summaries. It covers three parts:
+A study website for foundation physics, with key results, derivations and worked examples.
 
-| Part | Summary (PDF) | Source (LaTeX) |
-|---|---|---|
-| Waves & Optics | [PDF](summaries/1_Waves_and_Optics.pdf) | [.tex](summaries/1_Waves_and_Optics.tex) |
-| Special Relativity | [PDF](summaries/2_Special_Relativity.pdf) | [.tex](summaries/2_Special_Relativity.tex) |
-| Quantum Mechanics | [PDF](summaries/3_Quantum_Mechanics.pdf) | [.tex](summaries/3_Quantum_Mechanics.tex) |
+**Website: https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/**
 
-## What is on the site
+## Waves & Optics
 
-- **Mind map:** the home page. Click a part to open its topics, then a topic to open its key results.
-- **Topic pages:** 21 topics with 70 key results and their derivations, 47 worked examples with solutions, common mistakes, and where each idea shows up.
-- **Problem search:** type a word such as *slit*, *clock* or *photon* to find the result you need.
-- **Atlas:** the same ideas as a galaxy you can zoom into.
+- **Light as an electromagnetic wave:** what the electric and magnetic fields are, and how they give light its energy and intensity.
+- **Waves in 1D and superposition:** how simple waves add up to make beats, standing waves and wavepackets.
+- **Waves in 3D and polarisation:** plane and spherical waves, and the direction in which light oscillates.
+- **Diffraction and resolution:** why light spreads after a narrow slit, and how that limits what a telescope can separate.
+- **Light in media:** why light slows down in glass or water, and how that leads to refraction, absorption and scattering.
+- **Sources, detectors and optical devices:** hot objects and lasers, what a detector measures, and what beam-splitters and wave plates do.
+- **Interferometry and coherence:** using interference to measure wavelengths, distances and delays, and when fringes disappear.
 
-## Open the site
+## Special Relativity
 
-Download the repository (**Code → Download ZIP**), unzip it, and open `index.html` in a browser. You need an internet connection, because the formulas are drawn by [KaTeX](https://katex.org), which loads from a public address.
+- **Measuring the speed of light:** how Rømer and Fizeau showed that light has a finite speed.
+- **The ether and the Michelson–Morley experiment:** the search for a medium that carries light, and why it found nothing.
+- **Postulates and inertial frames:** the two assumptions behind relativity, and why Galileo's transformation no longer works.
+- **Relativity of simultaneity:** why two observers can disagree about whether events happen at the same time.
+- **The Lorentz boost:** the transformation between moving frames, the invariant interval and spacetime diagrams.
+- **Consequences:** length contraction, time dilation, the Doppler effect and adding velocities.
+- **Causality:** why a signal faster than light would let you send a message into your own past.
+- **Beyond the core:** 4-vectors, energy and momentum, and a first look at general relativity.
 
-## What is in each folder
+## Quantum Mechanics
 
-| Path | Contents |
-|---|---|
-| `index.html` | The website. Open this one. |
-| `mindmap.html` | The mind map shown on the home page |
-| `summaries/` | The three summaries, as PDF and LaTeX |
-| `figures/` | The 21 figures (SVG for the site, PDF for LaTeX) and the script that draws them |
-| `build/` | The script and templates that turn the summaries into the website |
-
-## Change something
-
-The `.tex` files are the master copy, so edit those and not `index.html`, which is overwritten by each build.
-
-1. Edit a file in `summaries/`.
-2. Rebuild the website. This needs Python 3 and [pandoc](https://pandoc.org).
-   ```
-   python3 build/build_site.py
-   ```
-3. Rebuild the PDF. Run it twice from inside `summaries/`.
-   ```
-   pdflatex 1_Waves_and_Optics.tex
-   ```
-
-To redraw the figures, run `python3 figures/make_figures.py`, which needs numpy, scipy and matplotlib.
-
-## Sources
-
-These are study notes written from lecture notes and textbooks, listed under *Sources* on the home page. The original books, notes and papers are not included in this repository.
+- **The birth of quantum theory:** the problems classical physics could not solve, from blackbody radiation to the hydrogen atom.
+- **Photons:** what a photon is in modern terms.
+- **States, properties and the Born rule:** how quantum theory describes a system and predicts probabilities.
+- **Polarisation of one photon:** the simplest quantum system, and what happens when you measure it.
+- **Two photons and entanglement:** pairs of photons that cannot be described separately.
+- **Bell's inequality and randomness:** how experiments rule out local hidden variables, and why quantum randomness is intrinsic.
