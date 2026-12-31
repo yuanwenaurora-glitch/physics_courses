@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics mind map</title>
+<meta name="claude:search" content="A minimal mind map of foundation physics. One central node, Physics, links to three parts. Click a subject to open its topics, click a topic to open its key results, and click again to close.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Cormorant+Garamond:wght@600&family=Literata:opsz,wght@7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#101418);--ink:light-dark(#16191d,#e9ecef);--mute:light-dark(#5b626b,#a7b0ba);
+--line:light-dark(#c9ced4,#3a4550);--card:light-dark(#ffffff,#182028)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font-family:Literata,Georgia,serif}
+#stage{position:fixed;inset:0;cursor:grab;touch-action:none}
+#stage.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+#edges path{fill:none;stroke-width:2;stroke-linecap:round;opacity:.75}
+.node{position:absolute;left:0;top:0;border-radius:10px;user-select:none;-webkit-user-select:none;
+  transition:opacity .3s ease;white-space:normal;line-height:1.3}
+.node.hide{opacity:0;pointer-events:none}
+.root{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:34px;padding:14px 28px;
+  background:var(--ink);color:var(--bg);border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.subj{font-family:Archivo,system-ui,sans-serif;font-weight:700;font-size:18px;padding:11px 18px;
+  background:var(--c);color:#fff;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px #0002}
+.topic{font-size:15px;padding:8px 13px;width:max-content;max-width:250px;background:var(--card);
+  border:1.5px solid var(--c);cursor:pointer;box-shadow:0 1px 4px #0001}
+.thm{font-size:13.5px;padding:5px 10px;width:max-content;max-width:290px;background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px}
+.thm b{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:11.5px;color:var(--c);margin-right:5px;white-space:nowrap}
+.thm.link{cursor:pointer}.thm.link:hover{border-color:var(--c);box-shadow:0 2px 8px #0002}
+.thm.link:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.subj:hover,.topic:hover{filter:brightness(1.08);box-shadow:0 3px 12px #0003}
+.subj:focus-visible,.topic:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.cnt{font-family:Archivo,system-ui,sans-serif;font-weight:600;font-size:11px;margin-left:8px;padding:1px 7px;border-radius:99px;
+  background:#ffffff33;vertical-align:2px}
+.topic .cnt{background:var(--c);color:#fff;opacity:.85}
+.open>.cnt{opacity:.45}
+#bar{position:fixed;right:14px;bottom:14px;display:flex;gap:6px;z-index:2}
+#bar button{font:600 13px Archivo,system-ui,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer}
+#bar button:hover{border-color:var(--mute)}
+#hint{position:fixed;left:16px;bottom:16px;font:500 13px Archivo,system-ui,sans-serif;color:var(--mute);z-index:2}
+@media (prefers-reduced-motion:reduce){.node{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Mind map of foundation physics">
+  <div id="world"><svg id="edges" width="1" height="1"></svg></div>
+</div>
+<div id="hint">Click a subject to open its topics · click a topic for its key results · drag to move · scroll to zoom</div>
+<div id="bar"><button id="fit" type="button">Fit</button><button id="collapse" type="button">Collapse all</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script id="data" type="application/json">{"title": "Physics", "subjects": [{"name": "Waves & Optics", "topics": [{"title": "Light as an electromagnetic wave", "id": "waves--light-as-an-electromagnetic-wave", "thms": [["Result 1.1", "energy and intensity of an e-m wave", "waves--t1-1"], ["Result 1.2", "dispersion relation in vacuum", "waves--t1-2"], ["Result 1.3", "resonances", "waves--t1-3"]]}, {"title": "Waves in 1D and superposition", "id": "waves--waves-in-1d-and-superposition", "thms": [["Result 2.1", "monochromatic wave", "waves--t2-1"], ["Result 2.2", "superposition of two frequencies (beats)", "waves--t2-2"], ["Result 2.3", "standing wave", "waves--t2-3"], ["Result 2.4", "Fourier decomposition", "waves--t2-4"], ["Result 2.5", "Gaussian wavepacket", "waves--t2-5"]]}, {"title": "Waves in 3D and polarisation", "id": "waves--waves-in-3d-and-polarisation", "thms": [["Result 3.1", "plane and spherical waves", "waves--t3-1"], ["Result 3.2", "polarisation in complex notation", "waves--t3-2"], ["Result 3.3", "orthogonal polarisation", "waves--t3-3"]]}, {"title": "Diffraction and resolution", "id": "waves--diffraction-and-resolution", "thms": [["Result 4.1", "single-slit Fraunhofer diffraction", "waves--t4-1"], ["Result 4.2", "reading the pattern", "waves--t4-2"], ["Result 4.3", "Rayleigh criterion", "waves--t4-3"]]}, {"title": "Light in media", "id": "waves--light-in-media", "thms": [["Result 5.1", "driven damped oscillator", "waves--t5-1"], ["Result 5.2", "refractive index from the model, and Sellmeier", "waves--t5-2"], ["Result 5.3", "absorption: complex index", "waves--t5-3"], ["Result 5.4", "phase, group and front velocity", "waves--t5-4"], ["Result 5.5", "reflection, Snell's law, total internal reflection", "waves--t5-5"], ["Result 5.6", "Fermat's principle implies Snell's law", "waves--t5-6"], ["Result 5.7", "scattering regimes", "waves--t5-7"]]}, {"title": "Sources, detectors and optical devices", "id": "waves--sources-detectors-and-optical-devices", "thms": [["Result 6.1", "blackbody spectrum and Wien's law", "waves--t6-1"], ["Result 6.2", "proportional detectors see \\(|\\alpha|^2\\)", "waves--t6-2"], ["Result 6.3", "delays", "waves--t6-3"], ["Result 6.4", "beam-splitter", "waves--t6-4"], ["Result 6.5", "birefringent plates", "waves--t6-5"]]}, {"title": "Interferometry and coherence", "id": "waves--interferometry-and-coherence", "thms": [["Result 7.1", "Young's double slit", "waves--t7-1"], ["Result 7.2", "Mach–Zehnder interferometer", "waves--t7-2"], ["Result 7.3", "interference of pulses", "waves--t7-3"], ["Result 7.4", "Michelson interferometer", "waves--t7-4"], ["Result 7.5", "coherence", "waves--t7-5"]]}]}, {"name": "Special Relativity", "topics": [{"title": "Measuring the speed of light", "id": "relativity--measuring-the-speed-of-light", "thms": [["Result 1.1", "R\\o mer's method", "relativity--t1-1"], ["Result 1.2", "Fizeau's toothed wheel", "relativity--t1-2"]]}, {"title": "The ether and the Michelson–Morley experiment", "id": "relativity--the-ether-and-the-michelson-morley-experiment", "thms": [["Result 2.1", "swimmer in a river", "relativity--t2-1"], ["Result 2.2", "expected Michelson–Morley shift", "relativity--t2-2"]]}, {"title": "Postulates and inertial frames", "id": "relativity--postulates-and-inertial-frames", "thms": [["Result 3.1", "invariance of the light cone", "relativity--t3-1"], ["Result 3.2", "the Galilean boost fails", "relativity--t3-2"]]}, {"title": "Relativity of simultaneity", "id": "relativity--relativity-of-simultaneity", "thms": [["Result 4.1", "Einstein's train", "relativity--t4-1"]]}, {"title": "The Lorentz boost", "id": "relativity--the-lorentz-boost", "thms": [["Result 5.1", "Lorentz boost along \\(z\\)", "relativity--t5-1"], ["Result 5.2", "invariant interval", "relativity--t5-2"], ["Result 5.3", "spacetime diagram", "relativity--t5-3"], ["Result 5.4", "composing boosts", "relativity--t5-4"]]}, {"title": "Consequences: contraction, dilation, Doppler, velocity addition", "id": "relativity--consequences-contraction-dilation-doppler-velocity-addition", "thms": [["Result 6.1", "length contraction", "relativity--t6-1"], ["Result 6.2", "time dilation", "relativity--t6-2"], ["Result 6.3", "relativistic Doppler effect", "relativity--t6-3"], ["Result 6.4", "velocity addition", "relativity--t6-4"]]}, {"title": "Causality: light as the first signal", "id": "relativity--causality-light-as-the-first-signal", "thms": [["Result 7.1", "no superluminal signalling", "relativity--t7-1"], ["Result 7.2", "superluminal boosts", "relativity--t7-2"]]}, {"title": "Beyond the core: dynamics and general relativity", "id": "relativity--beyond-the-core-dynamics-and-general-relativity", "thms": [["Result 8.1", "4-vectors", "relativity--t8-1"], ["Result 8.2", "energy and momentum", "relativity--t8-2"], ["Result 8.3", "electromagnetism and gravity", "relativity--t8-3"]]}]}, {"name": "Quantum Mechanics", "topics": [{"title": "The birth of quantum theory", "id": "quantum--the-birth-of-quantum-theory", "thms": [["Result 1.1", "counting standing waves in a box", "quantum--t1-1"], ["Result 1.2", "Rayleigh–Jeans versus Planck", "quantum--t1-2"], ["Result 1.3", "photoelectric effect", "quantum--t1-3"], ["Result 1.4", "Bohr's hydrogen atom", "quantum--t1-4"], ["Result 1.5", "matter waves", "quantum--t1-5"]]}, {"title": "Photons", "id": "quantum--photons", "thms": [["Result 2.1", "photon in a mode", "quantum--t2-1"]]}, {"title": "States, properties and the Born rule", "id": "quantum--states-properties-and-the-born-rule", "thms": [["Result 3.1", "Dirac notation", "quantum--t3-1"], ["Result 3.2", "Born rule", "quantum--t3-2"], ["Result 3.3", "reversible evolution is unitary", "quantum--t3-3"]]}, {"title": "Polarisation of one photon", "id": "quantum--polarisation-of-one-photon", "thms": [["Result 4.1", "Malus' law", "quantum--t4-1"], ["Result 4.2", "one-photon polarisation states", "quantum--t4-2"], ["Result 4.3", "measurement with a polarising beam-splitter", "quantum--t4-3"]]}, {"title": "Two photons and entanglement", "id": "quantum--two-photons-and-entanglement", "thms": [["Result 5.1", "two-photon states", "quantum--t5-1"], ["Result 5.2", "product or entangled", "quantum--t5-2"], ["Result 5.3", "perfect correlations of \\(\\ket{\\Phi^+}\\)", "quantum--t5-3"]]}, {"title": "Bell's inequality and randomness", "id": "quantum--bell-s-inequality-and-randomness", "thms": [["Result 6.1", "statistics of a Bell experiment", "quantum--t6-1"], ["Result 6.2", "no-signalling", "quantum--t6-2"], ["Result 6.3", "CHSH form of Bell's inequality", "quantum--t6-3"], ["Result 6.4", "meaning: intrinsic randomness", "quantum--t6-4"]]}]}], "macros": {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\dd": "\\mathrm{d}", "\\bra": "\\langle #1|", "\\ket": "|#1\\rangle", "\\braket": "\\langle #1|#2\\rangle", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}"}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById("data").textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const opts={delimiters:[{left:"\\(",right:"\\)",display:false},{left:"$",right:"$",display:false}],throwOnError:false,macros:D.macros};
+const COLORS=["#c0392b","#1f6f8b","#2e7d4f","#7b4bb5","#b5651d","#2c5aa0","#a0306e"];
+const world=document.getElementById("world"),svg=document.getElementById("edges"),stage=document.getElementById("stage");
+const NS="http://www.w3.org/2000/svg";
+
+// ---- tree
+const root={id:"root",kind:"root",html:esc(D.title),kids:[],open:true,depth:0};
+D.subjects.forEach((s,i)=>{
+  const c=COLORS[i%COLORS.length];
+  const sn={id:"s"+i,kind:"subj",html:esc(s.name),c,kids:[],open:false,depth:1,parent:root,side:i%2?-1:1};
+  root.kids.push(sn);
+  s.topics.forEach((t,j)=>{
+    const tn={id:sn.id+"t"+j,kind:"topic",html:esc(t.title),c,kids:[],open:false,depth:2,parent:sn,side:sn.side};
+    sn.kids.push(tn);
+    t.thms.forEach((h,k)=>tn.kids.push({id:tn.id+"h"+k,kind:"thm",html:`<b>${esc(h[0])}</b>${esc(h[1])}`,c,kids:[],depth:3,parent:tn,side:sn.side,href:h[2]}));
+  });
+});
+// balance sides by number of topics (largest subjects alternate)
+{let l=0,r=0;[...root.kids].sort((a,b)=>b.kids.length-a.kids.length).forEach(s=>{
+  if(r<=l){s.side=1;r+=s.kids.length+2}else{s.side=-1;l+=s.kids.length+2}
+  (function set(n){n.side=s.side;n.kids.forEach(set)})(s);});}
+const all=[];(function walk(n){all.push(n);n.kids.forEach(walk)})(root);
+
+// inside the main study site: result nodes open the full result there
+let host=null;try{if(parent!==window&&parent.document.getElementById("home"))host=parent}catch(e){}
+if(host)document.getElementById("hint").textContent="Click a subject to open its topics · click a topic for its key results · click a result to read its derivation · drag to move · ctrl + scroll to zoom";
+// ---- DOM
+for(const n of all){
+  const el=document.createElement("div");
+  el.className="node "+n.kind+(n.depth>1?" hide":"");
+  el.style.setProperty("--c",n.c||"#333");
+  let cnt="";
+  if(n.kind==="subj")cnt=`<span class="cnt">${n.kids.length}</span>`;
+  if(n.kind==="topic"&&n.kids.length)cnt=`<span class="cnt">${n.kids.length}</span>`;
+  el.innerHTML=n.html+cnt;
+  if(n.kind==="subj"||(n.kind==="topic"&&n.kids.length)){
+    el.tabIndex=0;el.setAttribute("role","button");el.setAttribute("aria-expanded","false");
+    el.addEventListener("click",e=>{if(moved)return;toggle(n)});
+    el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle(n)}});
+  }
+  if(n.href&&host){el.classList.add("link");el.tabIndex=0;el.setAttribute("role","link");el.title="Open the full statement and derivation";
+    const go_=()=>{if(!moved)host.location.hash=n.href};
+    el.addEventListener("click",go_);el.addEventListener("keydown",e=>{if(e.key==="Enter")go_()});}
+  world.appendChild(el);n.el=el;n.x=0;n.y=0;
+  if(n.depth>0){n.path=document.createElementNS(NS,"path");n.path.setAttribute("stroke",n.c);svg.appendChild(n.path)}
+}
+if(window.renderMathInElement)renderMathInElement(world,opts);
+const measure=()=>{for(const n of all){n.w=n.el.offsetWidth;n.h=n.el.offsetHeight}};
+
+// ---- layout: two-sided tree, children stacked vertically, columns by depth
+const GAPX=[0,70,60,50],GAPY=[0,22,12,7];
+const vis=n=>n.depth===0||(n.parent.open&&vis(n.parent));
+function span(n){ // vertical space of n's visible subtree
+  const k=n.open?n.kids:[];
+  if(!k.length)return n.h;
+  const s=k.reduce((a,c)=>a+span(c),0)+GAPY[n.depth+1]*(k.length-1);
+  return Math.max(n.h,s);
+}
+function place(n,x,ycen){ // x = inner edge of node (towards root)
+  n.tx=n.side>0?x:x-n.w; n.ty=ycen-n.h/2;
+  if(!n.open)return;
+  const k=n.kids,g=GAPY[n.depth+1];
+  let tot=k.reduce((a,c)=>a+span(c),0)+g*(k.length-1),y=ycen-tot/2;
+  const cx=n.side>0?x+n.w+GAPX[n.depth+1]:x-n.w-GAPX[n.depth+1];
+  for(const c of k){const s=span(c);place(c,cx,y+s/2);y+=s+g}
+}
+function layout(){
+  root.tx=-root.w/2;root.ty=-root.h/2;
+  for(const side of [1,-1]){
+    const k=root.kids.filter(s=>s.side===side),g=GAPY[1]*2;
+    let tot=k.reduce((a,c)=>a+span(c),0)+g*(k.length-1),y=-tot/2;
+    const x=side>0?root.w/2+GAPX[1]:-root.w/2-GAPX[1];
+    for(const c of k){const s=span(c);place(c,x,y+s/2);y+=s+g}
+  }
+  for(const n of all)if(!vis(n)){const p=n.parent;n.tx=p.tx+(n.side>0?p.w-n.w:0);n.ty=p.ty+p.h/2-n.h/2}
+}
+function edge(n){
+  const p=n.parent,s=n.side;
+  const x1=p.depth===0?p.x+p.w/2+s*p.w/2*0.8:(s>0?p.x+p.w:p.x), y1=p.y+p.h/2;
+  const x2=s>0?n.x:n.x+n.w, y2=n.y+n.h/2, m=(x2-x1)*0.5;
+  n.path.setAttribute("d",`M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`);
+  n.path.style.opacity=vis(n)?"":"0";
+}
+function draw(){
+  for(const n of all){n.el.style.transform=`translate(${n.x}px,${n.y}px)`;if(n.path)edge(n)}
+}
+
+// ---- camera
+let cam={x:0,y:0,k:1},anim=null;
+const applyCam=()=>{world.style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.k})`};
+function fitTarget(focus){
+  const ns=all.filter(vis);
+  let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;
+  for(const n of ns){x0=Math.min(x0,n.tx);y0=Math.min(y0,n.ty);x1=Math.max(x1,n.tx+n.w);y1=Math.max(y1,n.ty+n.h)}
+  const W=innerWidth,H=innerHeight-50,pad=40;
+  let k=Math.min(1.15,(W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0));
+  if(k<0.6&&focus){ // too big to fit legibly: frame the opened branch instead
+    const f=[focus,...(focus.open?focus.kids:[]),focus.parent].filter(Boolean);
+    x0=Math.min(...f.map(n=>n.tx));x1=Math.max(...f.map(n=>n.tx+n.w));
+    y0=Math.min(...f.map(n=>n.ty));y1=Math.max(...f.map(n=>n.ty+n.h));
+    k=Math.max(0.6,Math.min(1,(W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0)));
+  }
+  k=Math.max(k,0.25);
+  return {k,x:W/2-k*(x0+x1)/2,y:(H+10)/2-k*(y0+y1)/2};
+}
+function go(focus,fit=true){
+  layout();
+  const from=all.map(n=>[n.x,n.y]),c0={...cam},c1=fit?fitTarget(focus):cam;
+  for(const n of all)n.el.classList.toggle("hide",!vis(n));
+  const t0=performance.now(),D_=matchMedia("(prefers-reduced-motion: reduce)").matches?1:420;
+  cancelAnimationFrame(anim);
+  const step=t=>{
+    let u=Math.min(1,(t-t0)/D_);u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    all.forEach((n,i)=>{n.x=from[i][0]+(n.tx-from[i][0])*u;n.y=from[i][1]+(n.ty-from[i][1])*u});
+    cam={x:c0.x+(c1.x-c0.x)*u,y:c0.y+(c1.y-c0.y)*u,k:c0.k+(c1.k-c0.k)*u};
+    draw();applyCam();
+    if(u<1)anim=requestAnimationFrame(step);
+  };
+  anim=requestAnimationFrame(step);
+}
+function toggle(n){
+  n.open=!n.open;
+  if(!n.open)(function shut(m){m.kids.forEach(c=>{c.open=false;shut(c)})})(n);
+  for(const m of all)if(m.el.hasAttribute("aria-expanded")){m.el.setAttribute("aria-expanded",m.open);m.el.classList.toggle("open",m.open)}
+  go(n);
+}
+
+// ---- pan and zoom
+let drag=null,moved=false;
+stage.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,cx:cam.x,cy:cam.y};moved=false});
+addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!moved&&Math.hypot(dx,dy)>4){moved=true;stage.classList.add("drag");cancelAnimationFrame(anim)}
+  if(moved){cam.x=drag.cx+dx;cam.y=drag.cy+dy;applyCam()}});
+addEventListener("pointerup",()=>{drag=null;stage.classList.remove("drag");setTimeout(()=>moved=false,0)});
+stage.addEventListener("wheel",e=>{if(host&&!e.ctrlKey&&!e.metaKey)return;e.preventDefault();cancelAnimationFrame(anim);
+  const k=Math.min(2.5,Math.max(0.2,cam.k*Math.exp(-e.deltaY*0.0015)));
+  cam.x=e.clientX-(e.clientX-cam.x)*k/cam.k;cam.y=e.clientY-(e.clientY-cam.y)*k/cam.k;cam.k=k;applyCam()},{passive:false});
+document.getElementById("fit").onclick=()=>go(null);
+document.getElementById("collapse").onclick=()=>{for(const n of all)if(n.depth>0){n.open=false;if(n.el.hasAttribute("aria-expanded")){n.el.setAttribute("aria-expanded","false");n.el.classList.remove("open")}}go(null)};
+let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(()=>go(null),150)});
+
+const start=()=>{measure();layout();for(const n of all){n.x=n.tx;n.y=n.ty}cam=fitTarget(null);draw();applyCam()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(start);
+}
+</script>
+</body>
+</html>
